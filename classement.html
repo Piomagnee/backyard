@@ -41,6 +41,20 @@
           >Les résultats seront publiés après la course et leur vérification par l’organisation.</p
         >
       </div>
+      <section class="section" style="padding-top: 10px; padding-bottom: 10px">
+        <button class="outline" id="participants-toggle" type="button" aria-expanded="false" aria-controls="participants-section">
+          Voir la liste des participants
+        </button>
+      </section>
+      <section class="section" id="participants-section" hidden>
+        <h2>Participants inscrits</h2>
+        <p class="small"
+          >Seules les inscriptions confirmées après paiement sont affichées. Individuels et membres des équipes, regroupés par nom d’équipe.</p
+        >
+        <div aria-live="polite" class="panel" id="participants-list"
+          >Chargement des participants…</div
+        >
+      </section>
       <section class="section" id="rankingWaiting">
         <div class="panel waitpanel">
           <span class="pill pending" id="waitingstatus">Édition du 1er mai 2027</span>
@@ -136,20 +150,6 @@
           >
         </div>
         <a class="btn outline" href="reglement.html">Consulter les modalités du classement ↗</a>
-      </section>
-      <section class="section" style="padding-top: 10px; padding-bottom: 10px">
-        <button class="outline" id="participants-toggle" type="button" aria-expanded="false" aria-controls="participants-section">
-          Voir la liste des participants
-        </button>
-      </section>
-      <section class="section" id="participants-section" hidden>
-        <h2>Participants inscrits</h2>
-        <p class="small"
-          >Seules les inscriptions confirmées après paiement sont affichées. Individuels et membres des équipes, regroupés par nom d’équipe.</p
-        >
-        <div aria-live="polite" class="panel" id="participants-list"
-          >Chargement des participants…</div
-        >
       </section>
     </main>
     <footer>
