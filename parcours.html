@@ -407,7 +407,11 @@
           if ($("#eventinfo")) $("#eventinfo").textContent = state.date + " · " + state.location;
           if ($("#description") && state.description)
             $("#description").textContent = state.description;
-          if ($("#gpxlink") && state.hasGpx) {
+          if (
+            $("#gpxlink") &&
+            state.hasGpx &&
+            window.BACKYARD_CONFIG.parcoursPublie === true
+          ) {
             $("#gpxlink").classList.remove("hidden");
             loadTrack();
           }
@@ -1127,6 +1131,37 @@
               "</pre></details>",
           )
           .join("");</script
-    ><a class="btn mobile-register" href="inscription.html">S’inscrire à la Backyard</a></body
+    ><a class="btn mobile-register" href="inscription.html">S’inscrire à la Backyard</a>
+  <script>
+  if (window.BACKYARD_CONFIG.parcoursPublie !== true) {
+    // Masquer le panneau avec la carte et le téléchargement.
+    const panneauGpx = document
+      .getElementById("gpxstatus")
+      ?.closest(".panel");
+
+    if (panneauGpx) {
+      panneauGpx.classList.add("hidden");
+    }
+
+    // Masquer le profil, son titre et sa légende.
+    const profil = document.querySelector("svg.profile");
+
+    if (profil) {
+      profil.classList.add("hidden");
+
+      const titre = profil.previousElementSibling;
+      const legende = profil.nextElementSibling;
+
+      if (titre?.tagName === "H3") {
+        titre.classList.add("hidden");
+      }
+
+      if (legende?.tagName === "P") {
+        legende.classList.add("hidden");
+      }
+    }
+  }
+</script>
+  </body
   ></html
 >
