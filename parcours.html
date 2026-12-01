@@ -1134,13 +1134,18 @@
     ><a class="btn mobile-register" href="inscription.html">S’inscrire à la Backyard</a>
   <script>
   if (window.BACKYARD_CONFIG.parcoursPublie !== true) {
-    // Masquer le panneau avec la carte et le téléchargement.
-    const panneauGpx = document
-      .getElementById("gpxstatus")
-      ?.closest(".panel");
+    // Conserver le cadre et afficher le message d’attente.
+    const statut = document.getElementById("gpxstatus");
 
-    if (panneauGpx) {
-      panneauGpx.classList.add("hidden");
+    if (statut) {
+      statut.closest(".panel")?.classList.remove("hidden");
+      statut.textContent =
+        "Le fichier GPX sera ajouté après validation du parcours.";
+    }
+
+    // Masquer le tracé, le téléchargement et le bouton de recentrage.
+    for (const id of ["map", "gpxlink", "recenter"]) {
+      document.getElementById(id)?.classList.add("hidden");
     }
 
     // Masquer le profil, son titre et sa légende.
