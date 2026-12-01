@@ -393,7 +393,6 @@
                     <label>Fichier du parcours (.gpx, maximum 2 Mo)</label>
                     <input accept=".gpx,application/gpx+xml" id="gpxfile" required="" type="file" />
                     <button style="margin-top: 12px">Publier le GPX</button>
-                    <button class="outline" type="button" style="margin-top:12px;" onclick="deleteGpx(this)">Supprimer le GPX</button>
                   </form>
                 </details>
               </section>
@@ -1160,33 +1159,7 @@
             $("#adminmsg").textContent = e.message;
           }
         };
-        async function deleteGpx(button) {
-          if (!confirm(
-            "Supprimer le GPX publié ? Le tracé, le profil et le téléchargement seront retirés de la page Parcours."
-          )) {
-            return;
-          }
-        
-          button.disabled = true;
-        
-          try {
-            const response = await api("gpx-delete", {
-              confirmed: true
-            });
-        
-            document.getElementById("gpxfile").value = "";
-            document.getElementById("adminmsg").textContent = response.message;
-        
-            showFeedback(response.message, "success");
-        
-          } catch (error) {
-            document.getElementById("adminmsg").textContent = error.message;
-            showFeedback(error.message, "error");
-        
-          } finally {
-            button.disabled = false;
-          }
-        }
+
       let rankData = { rows: [], status: "draft" },
         rankCategory = "solo";
       const timeFormat = (s) => {

@@ -301,71 +301,18 @@
         link.href = URL.createObjectURL(blob);
         link.download = "Backyard_Magnee_2027.gpx";
       }
-      function clearPublishedGpx() {
-  for (const id of ["gpxlink", "map", "recenter"]) {
-    const element = document.getElementById(id);
-
-    if (element) {
-      element.classList.add("hidden");
-    }
-  }
-
-  const link = document.getElementById("gpxlink");
-
-  if (link) {
-    if (link.href.startsWith("blob:")) {
-      URL.revokeObjectURL(link.href);
-    }
-
-    link.removeAttribute("href");
-  }
-
-  const profile = document.querySelector(".profile");
-
-  if (profile) {
-    profile.classList.add("hidden");
-
-    if (profile.previousElementSibling?.tagName === "H3") {
-      profile.previousElementSibling.classList.add("hidden");
-    }
-
-    if (profile.nextElementSibling?.tagName === "P") {
-      profile.nextElementSibling.classList.add("hidden");
-    }
-  }
-
-  document.getElementById("gpxstatus").textContent =
-    "Le parcours GPX sera publié prochainement par l’organisation.";
-}
-    
-    async function getGpx() {
-      if (window.BACKYARD_CONFIG.apiUrl) {
-        const data = await api("gpx");
-    
-        if (!data.gpx) {
-          clearPublishedGpx();
-          return null;
+      async function getGpx() {
+        if (window.BACKYARD_CONFIG.apiUrl) {
+          let d = await api("gpx");
+          if (d.gpx) {
+            gpxDownload(d.gpx);
+            return d.gpx;
+          }
         }
-    
-        gpxDownload(data.gpx);
-        document.getElementById("gpxlink").classList.remove("hidden");
-    
-        return data.gpx;
+        let r = await fetch("assets/parcours.gpx");
+        if (!r.ok) throw Error("GPX indisponible");
+        return r.text();
       }
-    
-      const response = await fetch("assets/parcours.gpx");
-    
-      if (!response.ok) {
-        throw Error("GPX indisponible");
-      }
-    
-      const text = await response.text();
-    
-      gpxDownload(text);
-      document.getElementById("gpxlink").classList.remove("hidden");
-    
-      return text;
-    }
       function renderPlainContent(value) {
         const e = (value) =>
           String(value).replace(
@@ -460,13 +407,10 @@
           if ($("#eventinfo")) $("#eventinfo").textContent = state.date + " · " + state.location;
           if ($("#description") && state.description)
             $("#description").textContent = state.description;
-          if ($("#gpxlink")) {
-          if (state.hasGpx) {
+          if ($("#gpxlink") && state.hasGpx) {
+            $("#gpxlink").classList.remove("hidden");
             loadTrack();
-          } else {
-            clearPublishedGpx();
           }
-        }
           updateButton();
         } catch (e) {
           if ($("#opening"))
@@ -475,14 +419,7 @@
       }
       async function loadTrack() {
         try {
-          const text = await getGpx();
-
-          if (!text) return;
-          
-          let xml = new DOMParser().parseFromString(
-            text,
-            "application/xml"
-          );
+          let xml = new DOMParser().parseFromString(await getGpx(), "application/xml");
           if (xml.querySelector("parsererror")) throw Error("GPX invalide");
           let pts = [
             ...xml.getElementsByTagNameNS("*", "trkpt"),
